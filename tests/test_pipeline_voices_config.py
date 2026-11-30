@@ -186,10 +186,10 @@ def test_store_roundtrip_lru_and_prune(tmp_path):
 
 
 # --------------------------------------------------------------------- config
-def test_defaults_are_loopback_class_2_device_3(tmp_path):
+def test_defaults_are_loopback_class_2_device_0(tmp_path):
     c = Config(data_dir=tmp_path)
     assert c.server.hosts == ["127.0.0.1"] and c.studioforge.priority == 2
-    assert c.gpu.devices == [3] and c.lease_idle_ttl_s == 1200
+    assert c.gpu.devices == [0] and c.lease_idle_ttl_s == 1200
     assert c.vacate_url == "http://127.0.0.1:1236/internal/vacate"
     assert c.studioforge.on_unreachable == "proceed_if_free"
     assert c.voices.allow_reference_clip is False

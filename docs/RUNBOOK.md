@@ -20,7 +20,7 @@ Layout after `install.ps1`: `C:\SpeechForge\releases\<tag>\` (a clone + its `.ve
    `-Port`, `-SkipFirewall`, `-SkipStartup`.
    It checks Windows/driver/disk/git/tailscale, installs uv, creates the layout, runs
    `uv sync --locked --extra gpu`, writes `config.yaml` (binds 127.0.0.1 + the host's tailnet
-   address, `gpu.devices: [3]`, `expect_name: "3090"`), downloads and hash-verifies the models
+   address, `gpu.devices: [0]` and no `expect_name` unless `-Device`/`-ExpectName` say otherwise), downloads and hash-verifies the models
    (~6 GB), creates the voices folder (user-only ACL, not indexed), **prints the token once**,
    adds the firewall rule (TCP 1236, local = tailnet address, remote = the box only) and the
    mini-dump key, installs the Startup-folder launcher and runs `doctor`.

@@ -29,8 +29,8 @@
 .PARAMETER DataDir     Config, token file, models, logs, state (default
                        <Root>\data). Another location is remembered in
                        <Root>\local-env.bat, which every release's launcher reads.
-.PARAMETER Device      CUDA ordinal (PCI-bus order) to serve on (default 3).
-.PARAMETER ExpectName  Card name check (default "3090").
+.PARAMETER Device      CUDA ordinal (PCI-bus order) to serve on (default 0; the original host passes 3).
+.PARAMETER ExpectName  Card name check (default none; e.g. "3090" refuses to load on any other card).
 .PARAMETER Port        TCP port (default 1236).
 .PARAMETER SkipFirewall  Do not touch the Windows firewall (you add the rule).
 .PARAMETER SkipStartup   Do not install the Startup-folder launcher.
@@ -41,8 +41,8 @@ param(
   [string]$BoxAddress = "",
   [string]$Root = "C:\SpeechForge",
   [string]$DataDir = "",
-  [int]$Device = 3,
-  [string]$ExpectName = "3090",
+  [int]$Device = 0,
+  [string]$ExpectName = "",
   [int]$Port = 1236,
   [switch]$SkipFirewall,
   [switch]$SkipStartup

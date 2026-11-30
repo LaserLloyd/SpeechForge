@@ -16,7 +16,7 @@ server:
 
 gpu:
   provider: cuda
-  devices: [3]             # PCI-bus order (StudioForge's numbering), preference order
+  devices: [0]             # CUDA ordinals in preference order (with StudioForge: its PCI-bus numbering)
   expect_name: ""          # rig: "3090"
   mem_limit_mb: 6144       # per-session arena cap; the shared arena's cap is twice this
   min_driver: 580          # R580: the CUDA 13 runtime the ORT wheels need

@@ -75,7 +75,7 @@ class ServerConfig(_Section):
 class GpuConfig(_Section):
     provider: Literal["cuda", "cpu"] = "cuda"
     #: CUDA ordinals in PCI-bus order (StudioForge's numbering), preference order.
-    devices: list[int] = Field(default_factory=lambda: [3])
+    devices: list[int] = Field(default_factory=lambda: [0])
     #: Refuse to load unless NVML names the card with this substring ("3090").
     expect_name: str = ""
     mem_limit_mb: int = Field(6144, ge=512)

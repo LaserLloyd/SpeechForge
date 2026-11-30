@@ -38,7 +38,7 @@ holds a model load open.
 ## S3 -- One card, leased while in use, class 2, never forced
 
 **Decision.** Before loading, SpeechForge `POST`s a StudioForge lease (D43) for the first card in
-`gpu.devices` that is granted (default `[3]`), with `holder: speechforge`, `priority: 2`, a
+`gpu.devices` that is granted (default `[0]`; the original host sets `[3]`), with `holder: speechforge`, `priority: 2`, a
 `vacate_url` + per-process `vacate_token` (D56), `idle_ttl_s = idle_unload_s + 300`, and never
 `force`. It touches the lease (at most every 30 s, only after activity) while serving, releases
 it when it unloads after `idle_unload_s` (900 s) of quiet, and releases any lease under its holder
