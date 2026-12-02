@@ -19,7 +19,7 @@ purpose (DECISIONS S1).
 [DisPatch](https://github.com/LaserLloyd/DisPatch_Chat) voice chat
 ([DisPatch Voice](https://github.com/LaserLloyd/DisPatch_Voice) 1.1.0 and later) from an RTX
 3090 since 2026-10-11. Unit-tested with CPU fakes (protocol, sessions, leases, residency,
-limits, auth, engines behind fakes: 365 tests), end to end with the real models on the CPU
+limits, auth, engines behind fakes: 395 tests), end to end with the real models on the CPU
 provider, and benchmarked on the card ([`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)).
 
 **Read more:** [laserlloyd.com/ai](https://www.laserlloyd.com/ai/) for the rest of the local-AI
@@ -84,7 +84,8 @@ from this repository (`-Source <git URL | bundle | clone path>` for a fork or an
 `-Tag` to pin one): driver/OS checks, uv, `releases\<tag>` + `current` layout, locked
 environment, hash-verified models, token shown once, firewall rule scoped to the box
 (`-BoxAddress`; the whole tailnet range when omitted), mini dumps, an at-logon **tray** (an "SF"
-icon with a status dot, like the other Forges on the host; DECISIONS S25), `doctor`.
+icon with a status dot; DECISIONS S25), `doctor`. It serves on CUDA device 0 with no card-name
+check unless `-Device` / `-ExpectName` say otherwise (`gpu.devices`, `gpu.expect_name`).
 Re-running it is safe. Updates are blue/green from the same source with a canary self-test and
 automatic rollback. A plain checkout with `SPEECHFORGE_DATA_DIR` set works too (the developer
 layout). Details: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
@@ -101,7 +102,8 @@ layout). Details: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
 Requirements: Windows 11, NVIDIA driver R580+, Python 3.12 via uv,
 `onnxruntime-gpu[cuda,cudnn] >=1.28,<1.32` (CUDA 13 + cuDNN 9 as pip wheels; no CUDA toolkit).
-~7 GB of VRAM on the leased card (fp16 Chatterbox; `models.tts_dtype`).
+~7 GB of VRAM on the leased card, measured with fp16 Chatterbox (`models.tts_dtype: fp16`; the
+shipped default is fp32).
 
 Exposure: the server binds loopback and the host's tailnet address only (never `0.0.0.0`),
 every route but `/health` needs the bearer token in an `Authorization` header, a browser
