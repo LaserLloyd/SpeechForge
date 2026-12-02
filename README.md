@@ -15,7 +15,7 @@ gives the card back after a quiet spell. A server that loaded without a lease (S
 away) keeps asking for one and gives way the moment it is refused. It is a separate program on
 purpose (DECISIONS S1).
 
-**Status:** 0.3.0, alpha, in daily use. It has served the
+**Status:** 0.4.0, alpha, in daily use. It has served the
 [DisPatch](https://github.com/LaserLloyd/DisPatch_Chat) voice chat
 ([DisPatch Voice](https://github.com/LaserLloyd/DisPatch_Voice) 1.1.0 and later) from an RTX
 3090 since 2026-10-11. Unit-tested with CPU fakes (protocol, sessions, leases, residency,
