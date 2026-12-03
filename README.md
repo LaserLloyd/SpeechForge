@@ -85,6 +85,8 @@ As of December 2026, from each project's own README.
 
 Speaches is the better pick if you want a drop-in OpenAI-style server that runs in Docker, on CPU or GPU, with many Whisper models. Kokoro-FastAPI is the better pick if you only need text-to-speech and want a small container. SpeechForge is for a Windows GPU machine that serves a live voice conversation and shares the card with a language model.
 
+OpenAI's Realtime API offers this as a web API: a speech-to-speech session over WebRTC or WebSocket, with turn detection on by default and a list of preset voices ([its documentation](https://platform.openai.com/docs/guides/realtime)). It is the better pick when you want a live voice session from OpenAI's API and have no GPU to run one on. SpeechForge runs on your own machine and clones voices from a short reference.
+
 ## License and contact
 
 MIT-0 ([LICENSE](LICENSE)); model licences in [docs/LICENCES.md](docs/LICENCES.md). Issues and discussion: the GitHub issue tracker. More projects: [laserlloyd.com/ai](https://www.laserlloyd.com/ai/).
