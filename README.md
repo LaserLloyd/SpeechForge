@@ -70,22 +70,24 @@ You should see `{"ok":true,...}`, and an "SF" icon with a status dot in the tray
 
 ## How it compares
 
-As of December 2026, from each project's own README.
+As of December 2026, from each project's own README and documentation.
 
-| | SpeechForge | [Speaches](https://github.com/speaches-ai/speaches) | [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) |
-| --- | --- | --- | --- |
-| Speech-to-text | Yes (Parakeet) | Yes (faster-whisper) | No |
-| Text-to-speech | Yes (Chatterbox) | Yes (Piper, Kokoro) | Yes (Kokoro) |
-| OpenAI-compatible routes | Yes, one-shot routes | Yes | Yes |
-| Realtime session over one WebSocket (STT, turn detection, TTS) | Yes | Has a realtime API | TTS only |
-| Voice cloning | Yes | Not stated | No |
-| CPU-only | No, NVIDIA GPU required | Yes | Yes |
-| Docker | No, Windows installer | Yes | Yes |
-| Licence | MIT-0 | MIT | Apache 2.0 |
+| | SpeechForge | [Speaches](https://github.com/speaches-ai/speaches) | [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) | [LocalAI](https://github.com/mudler/LocalAI) |
+| --- | --- | --- | --- | --- |
+| Speech-to-text | Yes (Parakeet) | Yes (faster-whisper) | No | Yes |
+| Text-to-speech | Yes (Chatterbox) | Yes (Piper, Kokoro) | Yes (Kokoro) | Yes |
+| OpenAI-compatible routes | Yes, one-shot routes | Yes | Yes | Yes |
+| Realtime session over one WebSocket (STT, turn detection, TTS) | Yes | Has a realtime API | TTS only | Supports the OpenAI Realtime API over WebSocket |
+| Voice cloning | Yes | Not stated | No | Yes, in some of its speech backends |
+| CPU-only | No, NVIDIA GPU required | Yes | Yes | Yes |
+| Docker | No, Windows installer | Yes | Yes | Yes |
+| Licence | MIT-0 | MIT | Apache 2.0 | MIT |
 
-Speaches is the better pick if you want a drop-in OpenAI-style server that runs in Docker, on CPU or GPU, with many Whisper models. Kokoro-FastAPI is the better pick if you only need text-to-speech and want a small container. SpeechForge is for a Windows GPU machine that serves a live voice conversation and shares the card with a language model.
+Speaches is the better pick if you want a drop-in OpenAI-style server that runs in Docker, on CPU or GPU, with many Whisper models. Kokoro-FastAPI is the better pick if you only need text-to-speech and want a small container. LocalAI is the better pick if you want one server for chat models, images and speech together, on several makes of GPU or on CPU alone. SpeechForge is for a Windows GPU machine that serves a live voice conversation and shares the card with a language model.
 
 OpenAI's Realtime API offers this as a web API: a speech-to-speech session over WebRTC or WebSocket, with turn detection on by default and a list of preset voices ([its documentation](https://platform.openai.com/docs/guides/realtime)). It is the better pick when you want a live voice session from OpenAI's API and have no GPU to run one on. SpeechForge runs on your own machine and clones voices from a short reference.
+
+ElevenLabs offers text-to-speech, speech-to-text and voice cloning through its API, and ElevenAgents for spoken conversations with turn-taking ([its documentation](https://elevenlabs.io/docs/overview)). It is the better pick when you want its voices, or have no GPU to run speech on.
 
 ## License and contact
 
